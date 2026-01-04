@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار فهم المقروء - PIRLS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="logo">PIRLS</span>
+        <div>
+          <p class="title">منصة اختبار الفهم القرائي</p>
+          <p class="subtitle">مصممة لطلاب المرحلة الابتدائية (الصف الرابع)</p>
+        </div>
+      </div>
+      <div class="meta">
+        <div class="pill" id="target-ratio">توزيع الأسئلة وفق PIRLS</div>
+        <div class="pill" id="timer-pill">الوقت المتبقي: <span id="timer">--:--</span></div>
+      </div>
+    </header>
+
+    <main class="layout centered">
+      <section class="panel info-panel">
+        <h2>بيانات الطالب والوقت</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>اسم الطالب</span>
+            <input type="text" id="student-name" placeholder="أدخل الاسم" />
+          </label>
+          <label class="field">
+            <span>الصف</span>
+            <select id="grade">
+              <option value="">اختر الصف</option>
+              <option value="4">الرابع</option>
+              <option value="5">الخامس</option>
+              <option value="6">السادس</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>مدة الاختبار (دقائق)</span>
+            <input type="number" id="duration" min="5" max="60" value="15" />
+          </label>
+          <label class="field readonly">
+            <span>نسبة التوزيع</span>
+            <small>20% تركيز، 30% استدلال، 30% تفسير، 20% تقييم</small>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="start-btn" class="primary">بدء الاختبار</button>
+          <button id="submit-btn" class="accent" disabled>إرسال الإجابات</button>
+          <p class="hint">يُمنع التعديل بعد انتهاء الوقت. سيُطلب تأكيد قبل الإرسال.</p>
+        </div>
+      </section>
+
+      <section class="panel passage-panel">
+        <div class="panel-header">
+          <h2>فقرة الفهم القرائي</h2>
+          <button id="apply-passage" class="ghost">تحديث الفقرة من نص المعلم</button>
+        </div>
+        <div class="passage-controls">
+          <label class="field inline">
+            <span>اختيار فقرة جاهزة</span>
+            <select id="passage-select">
+              <option value="default">الفقرة 1 (سالم والقراءة)</option>
+              <option value="alt1">الفقرة 2 (سلمى والحديقة)</option>
+              <option value="alt2">الفقرة 3 (رحلة المتحف)</option>
+            </select>
+          </label>
+        </div>
+        <div class="passage" id="passage-display"></div>
+        <label class="field">
+          <span>نص المعلم (قابل للتعديل)</span>
+          <textarea id="passage-editor" rows="6"></textarea>
+        </label>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>توزيع عمليات الفهم</h2>
+        <div class="stats" id="category-stats"></div>
+      </section>
+
+      <section class="panel questions-panel" id="questions-panel">
+        <div class="panel-header">
+          <h2>الأسئلة التفاعلية</h2>
+          <span class="status" id="question-status">انتظر بدء الاختبار</span>
+        </div>
+        <div class="lock-message" id="lock-message">لن تُعرض الأسئلة حتى تُكمل البيانات وتضغط بدء الاختبار.</div>
+        <div id="questions"></div>
+        <div class="pager" id="pager" style="display:none;">
+          <button id="prev-question" class="ghost" disabled>السابق</button>
+          <span id="question-counter" class="counter"></span>
+          <button id="next-question" class="primary">التالي</button>
+        </div>
+        <div id="results" class="feedback" style="display:none;"></div>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
